@@ -314,8 +314,10 @@ function refreshBuilderLists() {
   activeScenario.events.forEach((ev, i) => {
     const li = document.createElement('li');
     li.className = 'flex justify-between gap-1 bg-slate-800 rounded px-2 py-1';
-    li.innerHTML = `<span>${ev.time.toFixed(1)}s · ${ev.asset} → (${ev.target[0].toFixed(0)}, ${ev.target[2].toFixed(0)})</span>
+    // 読み込んだシナリオの文字列は HTML として解釈させない（textContent で入れる）
+    li.innerHTML = `<span></span>
       <button data-idx="${i}" class="del-ev text-rose-400">×</button>`;
+    li.querySelector('span')!.textContent = `${ev.time.toFixed(1)}s · ${ev.asset} → (${ev.target[0].toFixed(0)}, ${ev.target[2].toFixed(0)})`;
     evUl.appendChild(li);
   });
   evUl.querySelectorAll<HTMLButtonElement>('.del-ev').forEach((b) => {
@@ -330,8 +332,9 @@ function refreshBuilderLists() {
   activeScenario.phases.forEach((p, i) => {
     const li = document.createElement('li');
     li.className = 'flex justify-between gap-1 bg-slate-800 rounded px-2 py-1';
-    li.innerHTML = `<span>${p.time.toFixed(1)}s · ${p.label}</span>
+    li.innerHTML = `<span></span>
       <button data-idx="${i}" class="del-ph text-rose-400">×</button>`;
+    li.querySelector('span')!.textContent = `${p.time.toFixed(1)}s · ${p.label}`;
     phUl.appendChild(li);
   });
   phUl.querySelectorAll<HTMLButtonElement>('.del-ph').forEach((b) => {
